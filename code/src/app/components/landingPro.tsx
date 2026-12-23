@@ -11,6 +11,7 @@ import {
   products,
   zer0,
   aiStack,
+  featuredPosts,
   type Product,
 } from "../landing/content";
 import EmbedScript from "./embedScript";
@@ -31,7 +32,25 @@ const clients = [
   { name: "Ebco", logo: "/ebco.png", url: "", w: 120, h: 70 },
   { name: "Warburg Pincus", logo: "/Warburg-pincus.png", url: "", w: 160, h: 89 },
   { name: "Parksons", logo: "/Parksons-logo-1.png", url: "", w: 200, h: 46 },
+  { name: "Fractal", logo: "/fractal-logo.png", url: "", w: 170, h: 37 },
+  { name: "Analytics Vidhya", logo: "/analytics-vidhya-logo.png", url: "", w: 150, h: 41 },
 ];
+
+/**
+ * Tag links to our own properties so GA4 shows smalltech.in as the source
+ * (SMA-254). Third-party links (GitHub, LinkedIn, clients) are left untouched.
+ */
+const OWN_HOSTS = [/(^|\.)smalltech\.in$/, /^smalltechorg\.github\.io$/];
+const utm = (href: string) => {
+  try {
+    const u = new URL(href);
+    if (!OWN_HOSTS.some((re) => re.test(u.hostname))) return href;
+    u.searchParams.set("utm_source", "st-smalltech");
+    return u.toString();
+  } catch {
+    return href;
+  }
+};
 
 const mailto = (subject: string) =>
   `mailto:contact@smalltech.in?subject=${encodeURIComponent(subject)}`;
@@ -204,7 +223,7 @@ export default function LandingPro() {
                 return z.url ? (
                   <a
                     key={z.title}
-                    href={z.url}
+                    href={utm(z.url)}
                     target="_blank"
                     rel="noreferrer"
                     className="ga-cta group rounded-[16px] surface-inset-interactive p-6 flex flex-col"
@@ -220,7 +239,7 @@ export default function LandingPro() {
 
               {/* Fills the last cell and points to the full suite (incl. upcoming agents) on zer0 */}
               <a
-                href={zer0.url}
+                href={utm(zer0.url)}
                 target="_blank"
                 rel="noreferrer"
                 className="group rounded-[16px] bg-gold hover:bg-gold-60 transition-colors p-6 flex flex-col"
@@ -381,16 +400,64 @@ export default function LandingPro() {
               Talk to us about a cohort
             </a>
             <a
-              href="https://blog0.smalltech.in"
+              href={utm("https://workshop0.smalltech.in")}
               target="_blank"
               rel="noreferrer"
-              className="text-ink text-[15px] font-[600] underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink"
+              className="ga-cta text-ink text-[15px] font-[600] underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink"
             >
-              Read what we are learning on blog0 →
+              Teach AI? Join our Trainer Network on workshop0 →
             </a>
           </div>
         </section>
 
+        {/* ===== FEATURED POSTS (blog0) ===== */}
+        <section id="blog" className="py-16 scroll-mt-24">
+          <SectionHead
+            eyebrow="From blog0"
+            title="Featured posts"
+            sub="What we are learning while building and running agents."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {featuredPosts.map((post) => (
+              <a
+                key={post.url}
+                href={utm(post.url)}
+                target="_blank"
+                rel="noreferrer"
+                className="ga-cta group rounded-[16px] bg-surface border border-line hover:border-ink-line transition-colors overflow-hidden flex flex-col"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote OG card, static export */}
+                <img
+                  src={post.image}
+                  alt=""
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  className="w-full h-auto aspect-[1200/630] object-cover border-b border-line bg-readme"
+                />
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-muted text-[11px] font-[700] tracking-[1.5px] uppercase mb-2">
+                    {post.tag} · {post.date}
+                  </span>
+                  <h3 className="text-ink text-[18px] font-[700] leading-tight mb-2">{post.title}</h3>
+                  <p className="text-muted text-[14px] font-[400] leading-[1.6] mb-4">{post.excerpt}</p>
+                  <span className="mt-auto text-ink text-[14px] font-[600]">
+                    Read on blog0{" "}
+                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <a
+            href={utm("https://blog0.smalltech.in")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block mt-6 text-ink text-[15px] font-[600] underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink"
+          >
+            All posts on blog0 →
+          </a>
+        </section>
         {/* ===== TECH STACK (AI only) ===== */}
         <section id="tech" className="py-16">
           <SectionHead
@@ -537,7 +604,7 @@ function FeatureTile({ product }: { product: Product }) {
       </div>
       <div className="mt-6">
         <a
-          href={product.url}
+          href={utm(product.url)}
           target="_blank"
           rel="noreferrer"
           className="ga-cta group inline-flex items-center gap-2 rounded-[6px] bg-gold text-ink text-[15px] font-[600] px-6 py-3 hover:bg-gold-60 transition-colors"
@@ -572,7 +639,7 @@ function SmallTile({ product, className = "" }: { product: Product; className?: 
         <p className="text-muted text-[14px] font-[400] leading-[1.6] mb-3">{product.description}</p>
         <div className="mt-auto flex flex-wrap items-center gap-4">
           <a
-            href={product.url}
+            href={utm(product.url)}
             target="_blank"
             rel="noreferrer"
             className="text-ink text-[14px] font-[600] underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink"
@@ -581,7 +648,7 @@ function SmallTile({ product, className = "" }: { product: Product; className?: 
           </a>
           {product.altUrl && (
             <a
-              href={product.altUrl}
+              href={utm(product.altUrl)}
               target="_blank"
               rel="noreferrer"
               className="text-muted text-[14px] font-[500] hover:underline"
