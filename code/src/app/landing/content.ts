@@ -23,7 +23,7 @@ export const hero = {
 
 /* ------------------------------------------------------------------- zer0 */
 
-/** Zer0 leads the page (SMA-8). Umbrella site: zer0.smalltech.in. */
+/** Zer0 leads the page (SMA-8). Umbrella site: zer0.smalltech.in. Agents listed are live with their own landing sites (SMA-254). */
 export const zer0: {
   url: string;
   label: string;
@@ -41,23 +41,38 @@ export const zer0: {
   products: [
     {
       title: "sales0",
-      blurb: "The AI-native CRM: finds buyer enquiries, keeps the pipeline, drafts outreach for your approval and follows up.",
+      blurb: "The AI-native CRM: finds buyer intent, keeps the pipeline current and drafts outreach from your own Gmail for your approval.",
       url: "https://sales0.smalltech.in",
     },
     {
+      title: "chatbot0",
+      blurb: "An AI chat agent on your website and WhatsApp: answers customers, captures their details and hands you the warm conversation, with human takeover.",
+      url: "https://chatbot0.smalltech.in",
+    },
+    {
       title: "workshop0",
-      blurb: "A workshop assistant for facilitator-led hands-on labs: milestones, a live dashboard of the whole room and a built-in help desk.",
+      blurb: "The Trainer Network for Gen AI and agentic AI trainers: drop your CV, get matched to workshops and roles, apply in one click.",
       url: "https://workshop0.smalltech.in",
     },
     {
-      title: "data0",
-      blurb: "A data analyst agent for all of your analytics needs. Ask questions of your data in plain English and get explainable answers with inline charts.",
-      url: "https://data0.smalltech.in",
+      title: "code0",
+      blurb: "A build agent: describe an idea, answer a few quick questions and get a working app with a live demo link.",
+      url: "https://code0.smalltech.in",
     },
     {
-      title: "chatbot0",
-      blurb: "An AI chat agent on your website: answers visitors, captures leads and hands you the warm conversation.",
-      url: "https://chatbot0.smalltech.in",
+      title: "cloud0",
+      blurb: "Know what needs attention in your Google Cloud: issues, cost by product, spend increases and what to fix first, on one page.",
+      url: "https://cloud0.smalltech.in",
+    },
+    {
+      title: "router0",
+      blurb: "A managed LLM gateway: one OpenAI-compatible endpoint, your own provider keys and automatic failover.",
+      url: "https://router0.smalltech.in",
+    },
+    {
+      title: "scraper0",
+      blurb: "Turn the websites you rely on into structured data. AI learns each site once; every read after that runs without it.",
+      url: "https://scraper0.smalltech.in",
     },
     {
       title: "harness0",
@@ -276,9 +291,9 @@ export const products: Product[] = [
     cta: "Visit Zer0",
     url: "https://zer0.smalltech.in",
     points: [
-      "sales0: the AI-native CRM, from enquiry to follow-up",
-      "chatbot0: an AI chat agent for your website",
-      "data0: your data, asked in plain English",
+      "sales0 and chatbot0: from website or WhatsApp enquiry to closed deal",
+      "code0 and workshop0: apps from an idea, trainers for every room",
+      "cloud0, router0 and scraper0: the infrastructure agents",
     ],
     flagship: true,
   },
@@ -311,8 +326,6 @@ export const products: Product[] = [
       "A game for 13 to 18 year olds that teaches them to spot what AI gets wrong and make the call. Plays in the browser, no sign-up.",
     cta: "Play GLITCH",
     url: "https://smalltechorg.github.io/GLITCH/",
-    altCta: "Source",
-    altUrl: "https://github.com/smallTechOrg/GLITCH",
   },
   {
     image: "/draw.png",
@@ -327,6 +340,39 @@ export const products: Product[] = [
 ];
 
 
+
+/* ------------------------------------------------------- featured posts */
+
+/**
+ * Featured posts from blog0 (mirrors blog0's "Featured Articles"). The site is a
+ * static export, so update this list when blog0's featured posts change.
+ */
+export const featuredPosts: { title: string; excerpt: string; tag: string; date: string; url: string; image: string }[] = [
+  {
+    title: "The State of AI - 2026",
+    excerpt: "smallTech's compilation of key insights from all the 2026 AI reports.",
+    tag: "Agentic AI",
+    date: "28 Nov 2026",
+    url: "https://blog0.smalltech.in/p/state-of-ai-2026",
+    image: "https://blog0.smalltech.in/og/p/state-of-ai-2026/article?v=n7xu0m",
+  },
+  {
+    title: "The State of Security - 2026",
+    excerpt: "2026's major security incidents, ranked and grouped by how attackers got in.",
+    tag: "Security",
+    date: "30 Nov 2026",
+    url: "https://blog0.smalltech.in/p/the-state-of-security-2026",
+    image: "https://blog0.smalltech.in/og/p/the-state-of-security-2026/article?v=1erinsn",
+  },
+  {
+    title: "An Ode to the Zen of Python",
+    excerpt: "The Zen of Python is not just about Python: biryani, government paperwork and chai, the Pythonic way.",
+    tag: "Tech Literature",
+    date: "3 Dec 2026",
+    url: "https://blog0.smalltech.in/p/an-ode-to-the-zen-of-python",
+    image: "https://blog0.smalltech.in/og/p/an-ode-to-the-zen-of-python/article?v=1p8kmhp",
+  },
+];
 
 /* ------------------------------------------------------------ tech stack */
 
