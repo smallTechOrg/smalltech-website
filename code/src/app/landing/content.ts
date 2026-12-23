@@ -46,13 +46,13 @@ export const zer0: {
     },
     {
       title: "chatbot0",
-      blurb: "An AI chat agent on your website: answers visitors, captures their details and hands you the warm conversation.",
+      blurb: "An AI chat agent on your website and WhatsApp: answers customers, captures their details and hands you the warm conversation, with human takeover.",
       url: "https://chatbot0.smalltech.in",
     },
     {
-      title: "data0",
-      blurb: "A data analyst agent. Upload your data, ask questions in plain English and get explainable answers with inline charts.",
-      url: "https://data0.smalltech.in",
+      title: "workshop0",
+      blurb: "The Trainer Network for Gen AI and agentic AI trainers: drop your CV, get matched to workshops and roles, apply in one click.",
+      url: "https://workshop0.smalltech.in",
     },
     {
       title: "code0",
@@ -291,8 +291,8 @@ export const products: Product[] = [
     cta: "Visit Zer0",
     url: "https://zer0.smalltech.in",
     points: [
-      "sales0 and chatbot0: from website visitor to closed deal",
-      "data0 and code0: answers from your data, apps from an idea",
+      "sales0 and chatbot0: from website or WhatsApp enquiry to closed deal",
+      "code0 and workshop0: apps from an idea, trainers for every room",
       "cloud0, router0 and scraper0: the infrastructure agents",
     ],
     flagship: true,

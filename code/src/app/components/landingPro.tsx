@@ -327,6 +327,55 @@ export default function LandingPro() {
           </div>
         </section>
 
+        {/* ===== FEATURED POSTS (blog0) ===== */}
+        <section id="blog" className="pb-16 scroll-mt-24">
+          <SectionHead
+            eyebrow="From blog0"
+            title="Featured posts"
+            sub="What we are learning while building and running agents."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {featuredPosts.map((post) => (
+              <a
+                key={post.url}
+                href={utm(post.url)}
+                target="_blank"
+                rel="noreferrer"
+                className="ga-cta group rounded-[16px] bg-surface border border-line hover:border-ink-line transition-colors overflow-hidden flex flex-col"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote OG card, static export */}
+                <img
+                  src={post.image}
+                  alt=""
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  className="w-full h-auto aspect-[1200/630] object-cover border-b border-line bg-readme"
+                />
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-muted text-[11px] font-[700] tracking-[1.5px] uppercase mb-2">
+                    {post.tag} · {post.date}
+                  </span>
+                  <h3 className="text-ink text-[18px] font-[700] leading-tight mb-2">{post.title}</h3>
+                  <p className="text-muted text-[14px] font-[400] leading-[1.6] mb-4">{post.excerpt}</p>
+                  <span className="mt-auto text-ink text-[14px] font-[600]">
+                    Read on blog0{" "}
+                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <a
+            href={utm("https://blog0.smalltech.in")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block mt-6 text-ink text-[15px] font-[600] underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink"
+          >
+            All posts on blog0 →
+          </a>
+        </section>
+
         {/* ===== WHAT WE DO ===== */}
         <section id="services" className="py-16">
           <SectionHead
@@ -410,54 +459,6 @@ export default function LandingPro() {
           </div>
         </section>
 
-        {/* ===== FEATURED POSTS (blog0) ===== */}
-        <section id="blog" className="py-16 scroll-mt-24">
-          <SectionHead
-            eyebrow="From blog0"
-            title="Featured posts"
-            sub="What we are learning while building and running agents."
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featuredPosts.map((post) => (
-              <a
-                key={post.url}
-                href={utm(post.url)}
-                target="_blank"
-                rel="noreferrer"
-                className="ga-cta group rounded-[16px] bg-surface border border-line hover:border-ink-line transition-colors overflow-hidden flex flex-col"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- remote OG card, static export */}
-                <img
-                  src={post.image}
-                  alt=""
-                  width={1200}
-                  height={630}
-                  loading="lazy"
-                  className="w-full h-auto aspect-[1200/630] object-cover border-b border-line bg-readme"
-                />
-                <div className="p-6 flex flex-col flex-1">
-                  <span className="text-muted text-[11px] font-[700] tracking-[1.5px] uppercase mb-2">
-                    {post.tag} · {post.date}
-                  </span>
-                  <h3 className="text-ink text-[18px] font-[700] leading-tight mb-2">{post.title}</h3>
-                  <p className="text-muted text-[14px] font-[400] leading-[1.6] mb-4">{post.excerpt}</p>
-                  <span className="mt-auto text-ink text-[14px] font-[600]">
-                    Read on blog0{" "}
-                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span>
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-          <a
-            href={utm("https://blog0.smalltech.in")}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block mt-6 text-ink text-[15px] font-[600] underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink"
-          >
-            All posts on blog0 →
-          </a>
-        </section>
         {/* ===== TECH STACK (AI only) ===== */}
         <section id="tech" className="py-16">
           <SectionHead
