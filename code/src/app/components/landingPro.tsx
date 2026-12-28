@@ -12,6 +12,8 @@ import {
   zer0,
   aiStack,
   featuredPosts,
+  BLOG0_FEED_URL,
+  type FeaturedPost,
   type Product,
 } from "../landing/content";
 import EmbedScript from "./embedScript";
@@ -75,8 +77,48 @@ const NAV: { label: string; href?: string; chat?: boolean }[] = [
   { label: "Contact", chat: true },
 ];
 
+/** How many featured posts the section shows (one row of three). */
+const FEATURED_SHOWN = 3;
+
+/** Featured posts from blog0's RSS feed, in feed order; null when the feed can't be used. */
+async function loadFeaturedPosts(): Promise<FeaturedPost[] | null> {
+  const res = await fetch(BLOG0_FEED_URL);
+  if (!res.ok) return null;
+  const doc = new DOMParser().parseFromString(await res.text(), "application/xml");
+  if (doc.querySelector("parsererror")) return null;
+  const posts = [...doc.querySelectorAll("item")]
+    .map((item) => {
+      const text = (sel: string) => item.querySelector(sel)?.textContent?.trim() ?? "";
+      const categories = [...item.querySelectorAll("category")].map((c) => c.textContent?.trim() ?? "");
+      if (!categories.includes("Featured")) return null;
+      const url = text("link");
+      const published = new Date(text("pubDate"));
+      return {
+        title: text("title"),
+        excerpt: text("description"),
+        tag: categories[0] ?? "",
+        date: isNaN(published.getTime())
+          ? ""
+          : published.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+        url,
+        // blog0 serves each post's share card at /og/p/<slug>/article
+        image: url.replace("/p/", "/og/p/").replace(/\/$/, "") + "/article",
+      };
+    })
+    .filter((p): p is FeaturedPost => p !== null && p.title !== "" && p.url.startsWith("https://"));
+  return posts.length ? posts.slice(0, FEATURED_SHOWN) : null;
+}
+
 export default function LandingPro() {
   const [scrolled, setScrolled] = useState(false);
+  const [posts, setPosts] = useState<FeaturedPost[]>(featuredPosts);
+
+  /* Live featured picks from blog0's feed; the built-in list stays if the feed fails. */
+  useEffect(() => {
+    loadFeaturedPosts()
+      .then((live) => live && setPosts(live))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -335,7 +377,7 @@ export default function LandingPro() {
             sub="What we are learning while building and running agents."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featuredPosts.map((post) => (
+            {posts.map((post) => (
               <a
                 key={post.url}
                 href={utm(post.url)}

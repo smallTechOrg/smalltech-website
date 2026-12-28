@@ -343,11 +343,23 @@ export const products: Product[] = [
 
 /* ------------------------------------------------------- featured posts */
 
+export interface FeaturedPost {
+  title: string;
+  excerpt: string;
+  tag: string;
+  date: string;
+  url: string;
+  image: string;
+}
+
+/** blog0's RSS feed. Items tagged <category>Featured</category> are its home page's featured picks. */
+export const BLOG0_FEED_URL = "https://blog0.smalltech.in/feed.xml";
+
 /**
- * Featured posts from blog0 (mirrors blog0's "Featured Articles"). The site is a
- * static export, so update this list when blog0's featured posts change.
+ * Fallback featured posts: rendered into the static page (for search engines and if the feed is
+ * unreachable) and replaced in the browser by the live picks from BLOG0_FEED_URL.
  */
-export const featuredPosts: { title: string; excerpt: string; tag: string; date: string; url: string; image: string }[] = [
+export const featuredPosts: FeaturedPost[] = [
   {
     title: "The State of AI - 2026",
     excerpt: "smallTech's compilation of key insights from all the 2026 AI reports.",
